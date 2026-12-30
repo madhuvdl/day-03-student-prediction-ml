@@ -174,7 +174,10 @@ describe("student prediction model", () => {
 
   it("evaluates validation and testing without changing learned weights", () => {
     const dataset = splitDataset(students, 42);
-    const training = trainModel(dataset.training, 1000, 0.1);
+    const training = trainModel(dataset.training, {
+      epochs: 1000,
+      learningRate: 0.1,
+    });
     const learnedWeights = { ...training.weights };
     const validation = evaluatePredictions(
       predictStudents(dataset.validation, training.weights),

@@ -32,7 +32,10 @@ console.log(
 
 console.log("\nTraining model...");
 
-const trainingResult = trainModel(dataset.training, 1000, 0.1);
+const trainingResult = trainModel(dataset.training, {
+  epochs: 1000,
+  learningRate: 0.1,
+});
 
 console.log("\nTraining completed!");
 

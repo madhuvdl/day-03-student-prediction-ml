@@ -13,6 +13,11 @@ export interface TrainingResult {
   lossHistory: number[];
 }
 
+export interface TrainingConfig {
+  epochs: number;
+  learningRate: number;
+}
+
 function calculateLoss(records: StudentRecord[], weights: Weights): number {
   const epsilon = 1e-15;
 
@@ -44,9 +49,10 @@ function calculateLoss(records: StudentRecord[], weights: Weights): number {
 
 export function trainModel(
   records: StudentRecord[],
-  epochs = 1000,
-  learningRate = 0.1,
+  config: TrainingConfig,
 ): TrainingResult {
+  const { epochs, learningRate } = config;
+
   if (records.length === 0) {
     throw new Error("Training dataset cannot be empty.");
   }
